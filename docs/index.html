@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BayarLink — stablecoin payment links on QDay Aevum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🔗 BayarLink</div>
+  <div class="net">
+    <span class="dot"></span> Live on <strong>QDay Aevum Testnet</strong> (chain 44005) ·
+    settles in <strong>tUSD8</strong>
+  </div>
+  <button id="connectBtn">Connect wallet</button>
+</header>
+
+<main>
+  <p class="tagline">
+    Create a payment link for an exact stablecoin amount, share it as a URL or QR code,
+    and get paid directly to your wallet. BayarLink is non-custodial: the contract never
+    holds funds — a payment moves tUSD8 from payer to payee in a single transaction.
+  </p>
+
+  <section class="card" id="contractCard">
+    <h2>Contract</h2>
+    <p class="mono" id="contractAddr">not configured</p>
+    <p class="muted" id="contractLinks"></p>
+    <p class="muted" id="walletInfo">Wallet: not connected</p>
+  </section>
+
+  <!-- Pay view (shown when the URL hash is #/pay/<id>) -->
+  <section class="card hidden" id="payCard">
+    <h2>Payment request</h2>
+    <div id="payDetails" class="paybox">Loading link…</div>
+    <div class="row">
+      <button id="approveBtn" disabled>1. Approve tUSD8</button>
+      <button id="payBtn" disabled>2. Pay</button>
+    </div>
+    <p class="muted" id="payStatus"></p>
+    <p><a href="#" id="backHome">← Create your own payment link</a></p>
+  </section>
+
+  <!-- Create + dashboard view -->
+  <div id="homeView">
+    <section class="card">
+      <h2>Create a payment link</h2>
+      <label>Amount (tUSD8)
+        <input id="amountInput" type="number" min="0" step="0.000001" placeholder="12.50">
+      </label>
+      <label>Note for the payer
+        <input id="noteInput" type="text" maxlength="120" placeholder="Logo design — final payment">
+      </label>
+      <button id="createBtn" disabled>Create link</button>
+      <div id="createdBox" class="hidden">
+        <p>Share this link:</p>
+        <p class="mono"><a id="shareUrl" href="#" target="_blank" rel="noopener"></a></p>
+        <div id="qrBox"></div>
+        <p class="muted" id="createStatus"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>My payment links</h2>
+      <p class="muted">Read from on-chain <code>LinkCreated</code> / <code>LinkPaid</code> events.</p>
+      <button id="refreshBtn" disabled>Refresh</button>
+      <div id="dashList"><p class="muted">Connect your wallet to see your links.</p></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>The payee creates a link with an exact amount and a note. The link gets an on-chain id.</li>
+      <li>The payer opens the link, connects a wallet on Aevum Testnet, approves tUSD8 and pays.</li>
+      <li>The contract transfers the tUSD8 straight to the payee and emits <code>LinkPaid</code> — that event is the receipt.</li>
+    </ol>
+    <p class="muted">No accounts, no custody, no fees taken by the contract. Testnet demo — tUSD8 has no monetary value.</p>
+  </section>
+</main>
+
+<footer class="muted">
+  BayarLink · built for the Aevum Builder Challenge #1 (QDay) ·
+  <a href="https://explorer-test.qday.info" target="_blank" rel="noopener">Aevum Explorer</a> ·
+  <a href="https://faucet.qday.info" target="_blank" rel="noopener">Testnet faucet</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
