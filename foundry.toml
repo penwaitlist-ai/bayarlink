@@ -1,0 +1,12 @@
+[profile.default]
+src = "contracts"
+test = "test"
+out = "out"
+cache_path = "cache"
+solc_version = "0.8.20"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+
+# QDay Aevum Testnet — chain 44005, Shanghai EVM, legacy transactions.
+# Explorer contract verification is not available on Aevum yet (see README).
